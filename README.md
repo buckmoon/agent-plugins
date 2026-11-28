@@ -2,7 +2,7 @@
 
 Plugins for [Claude Code](https://code.claude.com/) and [Codex](https://developers.openai.com/codex) by buckmoon. The skills and hook prompts are written in Japanese and are meant for Japanese-speaking users.
 
-buckmoon が公開している、Claude Code と Codex の両方で使えるプラグインです。今は Grip for Readers と Mock Notes の2つを置いています。Grip for Readers は、buckmoon の Markdown ビューア GripSpec と同じ「Grip」シリーズのスキルセットです。この README を読めば、自分に合うかを判断し、入れる手順に進めます。
+buckmoon が公開している、Claude Code と Codex の両方で使えるプラグインです。今は Grip for Readers、Mock Notes、Sheet Runbook の3つを置いています。Grip for Readers は、buckmoon の Markdown ビューア GripSpec と同じ「Grip」シリーズのスキルセットです。この README を読めば、自分に合うかを判断し、入れる手順に進めます。
 
 ## Grip for Readers（grip-for-readers）
 
@@ -53,6 +53,14 @@ HTML の UI モックの画面の上に、「修正済み」「要解決」「�
 /plugin install mock-notes@buckmoon
 ```
 
+## Sheet Runbook（sheet-runbook）
+
+手順の多い作業を、AIが Google スプレッドシートの手順書に沿って進めるスキルです。AIは手順を1つ進めるたびに、その行に対応状況・日時・実施者・結果を書き込みます。シートを開けば誰でも進み具合と途中で起きたことが分かり、会話が切れても、別の会話や別のAIがシートから再開できます。AIからスプレッドシートを読み書きできることが前提で、できないときはAIがつなぎ方を案内します。詳しくは [plugins/sheet-runbook/README.md](plugins/sheet-runbook/README.md) にあります。
+
+```text
+/plugin install sheet-runbook@buckmoon
+```
+
 ## 開発
 
 このリポジトリで作業するAI向けの決まりは [AGENTS.md](AGENTS.md) にあります。テストは次のとおりです。
@@ -60,6 +68,7 @@ HTML の UI モックの画面の上に、「修正済み」「要解決」「�
 ```bash
 python3 -m unittest discover -s plugins/grip-for-readers/tests
 python3 -m unittest discover -s plugins/mock-notes/tests
+python3 -m unittest discover -s plugins/sheet-runbook/tests
 python3 -m unittest discover -s scripts/tests
 python3 scripts/check.py
 ```

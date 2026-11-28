@@ -1,0 +1,12 @@
+{
+  "name": "sheet-runbook",
+  "version": "0.1.0",
+  "description": "手順の多い作業を、Google スプレッドシートの手順書に沿って進めるスキル。1 手順ごとに対応状況と結果を書き込み、人が進み具合を見られ、別の会話からも再開できる",
+  "author": {
+    "name": "buckmoon"
+  },
+  "homepage": "https://github.com/buckmoon/agent-plugins",
+  "repository": "https://github.com/buckmoon/agent-plugins",
+  "license": "MIT",
+  "keywords": ["runbook", "spreadsheet", "google-sheets", "handoff", "japanese"]
+}
